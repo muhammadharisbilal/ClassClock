@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClassClock</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>ClassClock</h1>
+  <p>Turn your timetable picture into a schedule with reminders.</p>
+</header>
+<main>
+  <section id="next" class="card next" hidden aria-live="polite"></section>
+
+  <section class="card">
+    <h2>1. Upload your timetable</h2>
+    <details id="keyBox">
+      <summary>Gemini API key <span id="keyState"></span></summary>
+      <p>Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. It is saved only in this browser.</p>
+      <label>API key <input id="apiKey" type="password" autocomplete="off" spellcheck="false"></label>
+      <label>Model
+        <select id="model">
+          <option value="gemini-3.8-flash">Gemini 3.8 Flash (more accurate)</option>
+          <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (backup)</option>
+        </select>
+      </label>
+    </details>
+    <label>Your section or batch (optional)
+      <input id="section" type="text" placeholder="e.g. BS Cyber Security, Section A">
+    </label>
+    <label>Timetable picture <input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+    <img id="preview" alt="Selected timetable" hidden>
+    <div class="row">
+      <button id="readBtn" type="button">Read with AI</button>
+      <button id="manualBtn" type="button" class="ghost">Type classes myself</button>
+      <button id="sampleBtn" type="button" class="ghost">Try sample</button>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+
+  <section id="review" class="card" hidden>
+    <h2>2. Check the classes</h2>
+    <p>Compare with your picture and fix any mistakes. AI can misread rooms and times.</p>
+    <p id="changes" class="notice" hidden></p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Subject</th><th>Day</th><th>Start</th><th>End</th><th>Room</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="row">
+      <button id="addBtn" type="button" class="ghost">Add class</button>
+      <button id="saveBtn" type="button">Save schedule</button>
+      <button id="cancelBtn" type="button" class="ghost">Cancel</button>
+    </div>
+    <p id="reviewError" class="error" role="alert"></p>
+  </section>
+
+  <section id="schedule" class="card" hidden>
+    <h2>3. Your week</h2>
+    <p id="clashes" class="notice" hidden></p>
+    <div id="week"></div>
+    <div class="row">
+      <button id="editBtn" type="button" class="ghost">Edit classes</button>
+      <button id="clearBtn" type="button" class="ghost">Delete schedule</button>
+    </div>
+
+    <h2>4. Reminders</h2>
+    <label>Remind me
+      <select id="lead">
+        <option value="5">5 minutes before</option>
+        <option value="10" selected>10 minutes before</option>
+        <option value="15">15 minutes before</option>
+        <option value="30">30 minutes before</option>
+      </select>
+    </label>
+    <div class="row">
+      <button id="icsBtn" type="button">Add to my calendar (.ics)</button>
+      <button id="notifyBtn" type="button" class="ghost">Turn on browser reminders</button>
+    </div>
+    <p id="notifyState" role="status"></p>
+    <p class="hint">Browser reminders work only while this page is open. For reminders when it is closed, add the calendar file to your phone or computer calendar.</p>
+  </section>
+</main>
+<footer>ICT group project, Department of Cyber Security, NUTECH</footer>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

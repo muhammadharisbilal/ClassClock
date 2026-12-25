@@ -1,0 +1,39 @@
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#5b6478;--line:#dbe0ec;--accent:#2849c7;--on:#fff;--warn:#fff3d6;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1320;--card:#181e2e;--ink:#e8ebf5;--muted:#a2abc0;--line:#2c3550;--accent:#8ea4ff;--on:#0f1320;--warn:#3d3213;--bad:#ffb4ab}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header,main,footer{max-width:860px;margin:0 auto;padding:16px}
+h1{margin:8px 0 0;font-size:2rem;color:var(--accent)}
+header p,footer,.hint{color:var(--muted);margin-top:4px}
+footer{font-size:.85rem;text-align:center}
+a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 12px;font-size:1.2rem}
+label{display:block;margin:10px 0;font-weight:600}
+input,select,button{font:inherit;color:inherit}
+input,select{display:block;width:100%;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-weight:400}
+button{padding:10px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--on);cursor:pointer;font-weight:600}
+button.ghost{background:transparent;color:var(--accent)}
+button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+summary{cursor:pointer;font-weight:600}
+#preview{max-width:100%;max-height:360px;border-radius:8px;border:1px solid var(--line)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:660px}
+th{text-align:left;font-size:.85rem;color:var(--muted)}
+td,th{padding:3px}
+td input,td select{margin:0}
+tr.invalid input,tr.invalid select{border-color:var(--bad)}
+.notice{background:var(--warn);padding:10px 12px;border-radius:8px;white-space:pre-line}
+.error{color:var(--bad)}
+.next{border:2px solid var(--accent)}
+.next strong{display:block;font-size:1.3rem}
+.day h3{margin:14px 0 6px;font-size:1rem}
+.class{display:flex;gap:12px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px}
+.class.is-next{border:2px solid var(--accent)}
+.time{min-width:110px;color:var(--muted);font-variant-numeric:tabular-nums}
+.room{color:var(--muted);font-size:.9rem}
+.card h2:not(:first-child){margin-top:24px}
