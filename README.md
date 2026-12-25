@@ -7,13 +7,16 @@ ICT group project, Department of Cyber Security, NUTECH.
 
 ## User guide
 1. Get a free Gemini API key from https://aistudio.google.com/apikey and paste it into the key box.
-2. Optionally type your section, choose the timetable picture and press **Read with AI**.
+2. Tap **Scan New**, optionally type your section, choose the timetable picture and press **Read with AI**.
 3. Check every class against the picture, fix mistakes, then **Save schedule**.
-4. Press **Add to my calendar** and open the downloaded file, or turn on browser reminders.
+4. Press **Manage → Add All Classes to Calendar** and open the downloaded file, or turn on browser reminders.
 
 No key? Use **Type classes myself** or **Try sample**.
 
 When a new timetable arrives, upload it. The review step lists what changed before you save.
+
+## Screens
+**Today** (next-class countdown, stats, free-gap finder), **Timetable** (by day or full week) and **Manage** (upload, calendar, reminders, four animated themes).
 
 ## Run on your computer
 In this folder run `python -m http.server 8000`, then open http://localhost:8000

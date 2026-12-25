@@ -108,4 +108,15 @@ function parseReply(text) {
   return data.classes.map(cleanClass);
 }
 
-if (typeof module !== "undefined") module.exports = { cleanTime, cleanDay, cleanClass, isValid, findClashes, compare, nextStart, buildIcs, parseReply };
+// Free time between one day's classes. Overlapping classes are merged first.
+function findGaps(list) {
+  const gaps = [];
+  let busyUntil = null;
+  for (const c of sortClasses(list)) {
+    if (busyUntil !== null && toMinutes(c.start) > busyUntil) gaps.push({ from: busyUntil, to: toMinutes(c.start) });
+    busyUntil = Math.max(busyUntil ?? 0, endMinutes(c));
+  }
+  return gaps;
+}
+
+if (typeof module !== "undefined") module.exports = { findGaps, cleanTime, cleanDay, cleanClass, isValid, findClashes, compare, nextStart, buildIcs, parseReply };

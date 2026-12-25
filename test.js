@@ -16,4 +16,5 @@ const ics = c.buildIcs([a], 10, new Date(2026, 11, 28, 8, 0));
 assert(ics.includes("DTSTART:20261228T090000") && ics.includes("TRIGGER:-PT10M"));
 assert(ics.includes("SUMMARY:Maths\\, I") && ics.includes("LOCATION:A\\;1"));
 assert.strictEqual(c.parseReply('```json\n{"classes":[{"subject":"X","day":"fri","start":"8:00"}]}\n```')[0].day, "Friday");
+assert.deepStrictEqual(c.findGaps([a, { ...b, start: "11:00", end: "12:00" }]), [{ from: 600, to: 660 }]);
 console.log("All tests passed");

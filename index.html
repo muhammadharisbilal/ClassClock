@@ -2,89 +2,114 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ClassClock</title>
 <link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("cc_theme"))||"ocean"}catch(e){document.documentElement.dataset.theme="ocean"}</script>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <header>
-  <h1>ClassClock</h1>
-  <p>Turn your timetable picture into a schedule with reminders.</p>
+  <h1 id="title">ClassClock</h1>
+  <button id="infoBtn" class="icon-btn" type="button" aria-label="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
 </header>
+
 <main>
-  <section id="next" class="card next" hidden aria-live="polite"></section>
-
-  <section class="card">
-    <h2>1. Upload your timetable</h2>
-    <details id="keyBox">
-      <summary>Gemini API key <span id="keyState"></span></summary>
-      <p>Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. It is saved only in this browser.</p>
-      <label>API key <input id="apiKey" type="password" autocomplete="off" spellcheck="false"></label>
-      <label>Model
-        <select id="model">
-          <option value="gemini-3.8-flash">Gemini 3.8 Flash (more accurate)</option>
-          <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (backup)</option>
-        </select>
-      </label>
-    </details>
-    <label>Your section or batch (optional)
-      <input id="section" type="text" placeholder="e.g. BS Cyber Security, Section A">
-    </label>
-    <label>Timetable picture <input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label>
-    <img id="preview" alt="Selected timetable" hidden>
-    <div class="row">
-      <button id="readBtn" type="button">Read with AI</button>
-      <button id="manualBtn" type="button" class="ghost">Type classes myself</button>
-      <button id="sampleBtn" type="button" class="ghost">Try sample</button>
-    </div>
-    <p id="status" role="status"></p>
+  <!-- TODAY -->
+  <section id="tab-today" class="tab">
+    <div id="hero" class="hero"></div>
+    <div id="stats" class="stats"></div>
+    <div id="gap" class="card"></div>
+    <div class="section-head"><h2 id="todayTitle"></h2><span id="todayCount"></span></div>
+    <div id="todayList"></div>
+    <button id="fab" class="fab" type="button">Scan New</button>
   </section>
 
-  <section id="review" class="card" hidden>
-    <h2>2. Check the classes</h2>
-    <p>Compare with your picture and fix any mistakes. AI can misread rooms and times.</p>
-    <p id="changes" class="notice" hidden></p>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Subject</th><th>Day</th><th>Start</th><th>End</th><th>Room</th><th></th></tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
+  <!-- TIMETABLE -->
+  <section id="tab-timetable" class="tab" hidden>
+    <div class="toolbar">
+      <div class="segment" role="group" aria-label="View">
+        <button type="button" data-view="day">By Day</button>
+        <button type="button" data-view="week">Full Week</button>
+      </div>
+      <button id="addClassBtn" class="btn ghost" type="button">+ Add</button>
     </div>
-    <div class="row">
-      <button id="addBtn" type="button" class="ghost">Add class</button>
-      <button id="saveBtn" type="button">Save schedule</button>
-      <button id="cancelBtn" type="button" class="ghost">Cancel</button>
-    </div>
-    <p id="reviewError" class="error" role="alert"></p>
-  </section>
-
-  <section id="schedule" class="card" hidden>
-    <h2>3. Your week</h2>
+    <div id="dayChips" class="chips"></div>
     <p id="clashes" class="notice" hidden></p>
     <div id="week"></div>
-    <div class="row">
-      <button id="editBtn" type="button" class="ghost">Edit classes</button>
-      <button id="clearBtn" type="button" class="ghost">Delete schedule</button>
-    </div>
+  </section>
 
-    <h2>4. Reminders</h2>
-    <label>Remind me
-      <select id="lead">
-        <option value="5">5 minutes before</option>
-        <option value="10" selected>10 minutes before</option>
-        <option value="15">15 minutes before</option>
-        <option value="30">30 minutes before</option>
-      </select>
-    </label>
-    <div class="row">
-      <button id="icsBtn" type="button">Add to my calendar (.ics)</button>
-      <button id="notifyBtn" type="button" class="ghost">Turn on browser reminders</button>
+  <!-- MANAGE -->
+  <section id="tab-manage" class="tab" hidden>
+    <div class="card">
+      <h2>Timetable &amp; Calendar</h2>
+      <button id="uploadBtn" class="btn wide" type="button">Upload New Timetable Photo</button>
+      <button id="icsBtn" class="btn ghost wide" type="button">Add All Classes to Calendar</button>
+      <button id="clearBtn" class="btn danger wide" type="button">Remove All Classes</button>
     </div>
-    <p id="notifyState" role="status"></p>
-    <p class="hint">Browser reminders work only while this page is open. For reminders when it is closed, add the calendar file to your phone or computer calendar.</p>
+    <div class="card">
+      <div class="switch-row">
+        <div><h2>Weekly Class Reminders</h2><small>Works while this page is open</small></div>
+        <button id="notifyBtn" class="switch" type="button" role="switch" aria-checked="false" aria-label="Weekly class reminders"></button>
+      </div>
+      <p>Notify before class</p>
+      <div id="leadChips" class="chips"></div>
+      <div id="notifyState" class="status-box" role="status"></div>
+    </div>
+    <div class="card">
+      <h2>Theme</h2>
+      <div id="themes" class="themes"></div>
+    </div>
   </section>
 </main>
-<footer>ICT group project, Department of Cyber Security, NUTECH</footer>
+
+<nav aria-label="Main">
+  <button type="button" data-tab="today"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Today</button>
+  <button type="button" data-tab="timetable"><span><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM9.3 5v14M14.7 5v14"/></svg></span>Timetable</button>
+  <button type="button" data-tab="manage"><span><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1M15 5v4M9 10v4M17 15v4"/></svg></span>Manage</button>
+</nav>
+
+<dialog id="scan">
+  <h2>Scan timetable</h2>
+  <details id="keyBox">
+    <summary>Gemini API key <span id="keyState"></span></summary>
+    <p>Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. It is saved only in this browser.</p>
+    <label>API key <input id="apiKey" type="password" autocomplete="off" spellcheck="false"></label>
+    <label>Model
+      <select id="model">
+        <option value="gemini-3.8-flash">Gemini 3.8 Flash (more accurate)</option>
+        <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (backup)</option>
+      </select>
+    </label>
+  </details>
+  <label>Your section or batch (optional) <input id="section" type="text" placeholder="e.g. Cy-26"></label>
+  <label>Timetable picture <input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+  <img id="preview" alt="Selected timetable" hidden>
+  <p id="status" role="status"></p>
+  <button id="readBtn" class="btn wide" type="button">Read with AI</button>
+  <button id="manualBtn" class="btn ghost wide" type="button">Type classes myself</button>
+  <button id="sampleBtn" class="btn ghost wide" type="button">Try sample</button>
+  <button class="btn ghost wide" type="button" data-close>Close</button>
+</dialog>
+
+<dialog id="review">
+  <h2>Check the classes</h2>
+  <p>Compare with your picture and fix mistakes.</p>
+  <p id="changes" class="notice" hidden></p>
+  <div id="rows"></div>
+  <button id="addBtn" class="btn ghost wide" type="button">+ Add class</button>
+  <p id="reviewError" class="error" role="alert"></p>
+  <button id="saveBtn" class="btn wide" type="button">Save schedule</button>
+  <button class="btn ghost wide" type="button" data-close>Cancel</button>
+</dialog>
+
+<dialog id="about">
+  <h2>ClassClock</h2>
+  <p>Turns your timetable picture into a schedule with reminders.</p>
+  <p>ICT group project, Department of Cyber Security, NUTECH: Muhammad Haris Bilal, Abdul Moiz Hashmi, Ghazala Ghazal, Hirra Ameer, Babar Ali.</p>
+  <button class="btn wide" type="button" data-close>Close</button>
+</dialog>
+
 <script src="core.js"></script>
 <script src="app.js"></script>
 </body>
