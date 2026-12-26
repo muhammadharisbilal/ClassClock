@@ -117,14 +117,20 @@ $("readBtn").addEventListener("click", async () => {
   try {
     const ask = model => askGemini(imageData, key, model, $("section").value.trim());
     const first = PROXY_URL ? "gemini-3.5-flash-lite" : $("model").value;
+    // Alternate between the two models, pausing between rounds, while the service is busy.
+    const second = first === "gemini-3.8-flash" ? "gemini-3.5-flash-lite" : "gemini-3.8-flash";
+    const plan = [[first, 0], [second, 0], [first, 5], [second, 10]];
     let found;
-    try {
-      found = await ask(first);
-    } catch (e) {
-      // Busy or over the limit: try the other model once.
-      if (e.name !== "TimeoutError" && !/\((429|500|503)\)/.test(e.message)) throw e;
-      label = "Trying the backup model";
-      found = await ask(first === "gemini-3.8-flash" ? "gemini-3.5-flash-lite" : "gemini-3.8-flash");
+    for (const [i, [model, pause]] of plan.entries()) {
+      await new Promise(done => setTimeout(done, pause * 1000));
+      try {
+        found = await ask(model);
+        break;
+      } catch (err) {
+        const busy = err.name === "TimeoutError" || /\((429|500|503)\)/.test(err.message);
+        if (!busy || i === plan.length - 1) throw err;
+        label = "The AI is busy. Trying again";
+      }
     }
     if (!found.length) return status("No classes found. Try a clearer picture or check the section name.", true);
     status(`Found ${found.length} classes. Check them below.`);
