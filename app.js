@@ -95,8 +95,8 @@ Reply with JSON only: {"classes":[{"subject":"","day":"","start":"","end":"","ro
   if (res.status === 400) res = await call({ contents });
   if (!res.ok) {
     const detail = (await res.json().catch(() => null))?.error?.message || "";
-    const hint = res.status === 429 ? "Free limit reached. Wait a while or switch to the backup model."
-      : res.status === 503 ? "The AI is busy. Try again or switch to the backup model."
+    const hint = res.status === 429 ? "Free limit reached. Please try again later."
+      : res.status === 503 ? "The AI is busy. Please try again in a minute."
       : PROXY_URL ? "The server could not read the timetable." : "Check your API key.";
     throw new Error(`${hint} (${res.status}) ${detail}`);
   }
@@ -113,7 +113,17 @@ $("readBtn").addEventListener("click", async () => {
   $("readBtn").disabled = true;
   status("Reading your timetable. This can take up to a minute.");
   try {
-    const found = await askGemini(imageData, key, $("model").value, $("section").value.trim());
+    const ask = model => askGemini(imageData, key, model, $("section").value.trim());
+    const first = $("model").value;
+    let found;
+    try {
+      found = await ask(first);
+    } catch (e) {
+      // Busy or over the limit: try the other model once.
+      if (!/\((429|500|503)\)/.test(e.message)) throw e;
+      status("The AI is busy. Trying the backup model.");
+      found = await ask(first === "gemini-3.8-flash" ? "gemini-3.5-flash-lite" : "gemini-3.8-flash");
+    }
     if (!found.length) return status("No classes found. Try a clearer picture or check the section name.", true);
     status(`Found ${found.length} classes. Check them below.`);
     $("scan").close();
