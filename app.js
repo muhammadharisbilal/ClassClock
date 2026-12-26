@@ -335,12 +335,12 @@ function setTheme(name) {
   store.set("theme", name);
   for (const b of $("themes").children) b.setAttribute("aria-pressed", b.dataset.theme === name);
 }
-for (const name of ["ocean", "midnight", "sunset", "forest"]) {
+for (const name of ["solarized", "nord", "gruvbox", "latte"]) {
   const b = button("", name[0].toUpperCase() + name.slice(1), () => setTheme(name));
   b.dataset.theme = name;
   $("themes").append(b);
 }
-setTheme(document.documentElement.dataset.theme);
+setTheme(["solarized", "nord", "gruvbox", "latte"].includes(document.documentElement.dataset.theme) ? document.documentElement.dataset.theme : "solarized");
 
 // ---------- Reminders ----------
 let worker = null;

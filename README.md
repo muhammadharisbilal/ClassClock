@@ -16,7 +16,7 @@ No key? Use **Type classes myself** or **Try sample**.
 When a new timetable arrives, upload it. The review step lists what changed before you save.
 
 ## Screens
-**Today** (next-class countdown, stats, free-gap finder), **Timetable** (by day or full week) and **Manage** (upload, calendar, reminders, four animated themes).
+**Today** (next-class countdown, stats, free-gap finder), **Timetable** (by day or full week) and **Manage** (upload, calendar, reminders, four themes: Solarized, Nord, Gruvbox, Catppuccin Latte).
 
 ## Run on your computer
 In this folder run `python -m http.server 8000`, then open http://localhost:8000

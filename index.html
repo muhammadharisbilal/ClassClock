@@ -4,14 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ClassClock</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Condiment&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("cc_theme"))||"ocean"}catch(e){document.documentElement.dataset.theme="ocean"}</script>
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("cc_theme"))||"solarized"}catch(e){document.documentElement.dataset.theme="solarized"}</script>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <header>
   <h1 id="title">ClassClock</h1>
   <button id="infoBtn" class="icon-btn" type="button" aria-label="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
@@ -20,20 +16,15 @@
 <main>
   <!-- TODAY -->
   <section id="tab-today" class="tab">
-    <section class="intro" aria-label="Welcome">
-      <video id="introVideo" autoplay loop muted playsinline aria-hidden="true">
-        <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260331_151551_992053d1-3d3e-4b8c-abac-45f22158f411.mp4" type="video/mp4">
-      </video>
-      <div class="intro-text">
-        <h2>Hello!<br>I'm ClassClock<span>on time</span></h2>
-        <p>Your timetable, reminders and free gaps in one place.</p>
-      </div>
-    </section>
+    <div class="col">
     <div id="hero" class="hero"></div>
     <div id="stats" class="stats"></div>
     <div id="gap" class="card"></div>
+    </div>
+    <div class="col">
     <div class="section-head"><h2 id="todayTitle"></h2><span id="todayCount"></span></div>
     <div id="todayList"></div>
+    </div>
     <button id="fab" class="fab" type="button">Scan New</button>
   </section>
 
@@ -124,6 +115,5 @@
 
 <script src="core.js"></script>
 <script src="app.js"></script>
-<script>if(matchMedia("(prefers-reduced-motion: reduce)").matches){const v=document.getElementById("introVideo");v.autoplay=false;v.pause()}</script>
 </body>
 </html>
