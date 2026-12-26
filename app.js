@@ -36,7 +36,7 @@ for (const b of $$("[data-close]")) b.addEventListener("click", () => b.closest(
 // Shrinks large photos so the upload is quick but the text stays readable.
 async function prepareImage(file) {
   const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, 2400 / Math.max(bitmap.width, bitmap.height));
+  const scale = Math.min(1, 1800 / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(bitmap.width * scale);
   canvas.height = Math.round(bitmap.height * scale);
@@ -44,7 +44,7 @@ async function prepareImage(file) {
   ctx.fillStyle = "#fff";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL("image/jpeg", 0.9);
+  return canvas.toDataURL("image/jpeg", 0.85);
 }
 
 $("image").addEventListener("change", async () => {
@@ -87,7 +87,7 @@ Reply with JSON only: {"classes":[{"subject":"","day":"","start":"","end":"","ro
     method: "POST",
     headers: { "Content-Type": "application/json", ...(PROXY_URL ? {} : { "x-goog-api-key": key }) },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(90000)
+    signal: AbortSignal.timeout(45000)
   });
 
   let res = await call({ contents, generationConfig: { responseFormat: { text: { mimeType: "application/json", schema } } } });
@@ -111,17 +111,19 @@ $("readBtn").addEventListener("click", async () => {
   if (!key && !PROXY_URL) { $("keyBox").open = true; $("apiKey").focus(); return status("Add your Gemini API key first.", true); }
   if (!imageData) return status("Choose a timetable picture first.", true);
   $("readBtn").disabled = true;
-  status("Reading your timetable. This can take up to a minute.");
+  let label = "Reading your timetable", seconds = 0;
+  status(label + "...");
+  const counter = setInterval(() => status(`${label}... ${++seconds}s`), 1000);
   try {
     const ask = model => askGemini(imageData, key, model, $("section").value.trim());
-    const first = $("model").value;
+    const first = PROXY_URL ? "gemini-3.5-flash-lite" : $("model").value;
     let found;
     try {
       found = await ask(first);
     } catch (e) {
       // Busy or over the limit: try the other model once.
-      if (!/\((429|500|503)\)/.test(e.message)) throw e;
-      status("The AI is busy. Trying the backup model.");
+      if (e.name !== "TimeoutError" && !/\((429|500|503)\)/.test(e.message)) throw e;
+      label = "Trying the backup model";
       found = await ask(first === "gemini-3.8-flash" ? "gemini-3.5-flash-lite" : "gemini-3.8-flash");
     }
     if (!found.length) return status("No classes found. Try a clearer picture or check the section name.", true);
@@ -132,6 +134,7 @@ $("readBtn").addEventListener("click", async () => {
     status(e.name === "TimeoutError" ? "The AI took too long. Try again." :
       e instanceof TypeError ? "Could not reach the AI. Check your internet connection." : e.message, true);
   } finally {
+    clearInterval(counter);
     $("readBtn").disabled = false;
   }
 });
