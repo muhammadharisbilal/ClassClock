@@ -16,6 +16,7 @@ No key? Use **Type classes myself** or **Try sample**.
 When a new timetable arrives, upload it. The review step lists what changed before you save.
 
 ## Screens
+The home screen has a scroll animation (dive.js) that moves into a laptop showing your week.
 **Today** (next-class countdown, stats, free-gap finder), **Timetable** (by day or full week) and **Manage** (upload, calendar, reminders, four themes: Solarized, Nord, Gruvbox, Catppuccin Latte).
 
 ## Run on your computer

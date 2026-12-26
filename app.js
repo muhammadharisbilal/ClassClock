@@ -315,8 +315,19 @@ function render() {
   $("clearBtn").textContent = `Remove All Classes (${classes.length})`;
   $("clearBtn").disabled = $("icsBtn").disabled = !classes.length;
   showNotifyState();
+  renderScreen();
   drawn = today + (next ? describe(next) : "") + nowMin;
 }
+
+let screenDay = DAYS.indexOf(todayName());
+function renderScreen() {
+  const day = DAYS[screenDay];
+  $("screenDay").textContent = day;
+  const items = classes.filter(c => c.day === day);
+  $("screenList").replaceChildren(...listOf(items, null, classes.length ? "No classes on " + day + "." : "Scan your timetable to fill this screen."));
+}
+for (const [id, step] of [["prevDay", -1], ["nextDay", 1]])
+  $(id).addEventListener("click", () => { screenDay = (screenDay + step + 7) % 7; renderScreen(); });
 
 function showTab(name) {
   tab = name;

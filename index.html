@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ClassClock</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("cc_theme2"))||"indigo"}catch(e){document.documentElement.dataset.theme="indigo"}</script>
 </head>
@@ -16,17 +17,34 @@
 <main>
   <!-- TODAY -->
   <section id="tab-today" class="tab">
-    <div class="landing">
-      <span class="badge">For NUTECH students and beyond</span>
-      <h2>Your Timetable,<br>Without the Scrolling</h2>
-      <p>Upload the picture from WhatsApp. ClassClock reads it, shows your week and reminds you before class.</p>
-      <div class="cta">
-        <button id="fab" class="btn" type="button">Scan Timetable</button>
-        <button id="seeBtn" class="btn dim" type="button">View Timetable</button>
+    <div id="dive">
+      <div class="stage">
+        <div class="wordmark" aria-hidden="true">CLASSCLOCK</div>
+        <div class="script" aria-hidden="true">never miss a class</div>
+        <div class="badge-id" aria-hidden="true">
+          <i></i>
+          <div><b>STUDENT CARD</b><span>NUTECH</span><p>DEPT <em>Cyber Security</em></p><p>TERM <em>2026</em></p></div>
+        </div>
+        <div class="laptop">
+          <div class="screen">
+            <div class="sheet-head">
+              <button id="prevDay" type="button" aria-label="Previous day">←</button>
+              <h2 id="screenDay"></h2>
+              <button id="nextDay" type="button" aria-label="Next day">→</button>
+            </div>
+            <div id="screenList"></div>
+          </div>
+          <div class="base"></div>
+        </div>
+        <div class="stage-actions">
+          <button id="fab" class="btn" type="button">Scan Timetable</button>
+          <button id="seeBtn" class="btn ghost" type="button">View Timetable</button>
+          <small>Scroll into your week</small>
+        </div>
       </div>
     </div>
     <div class="window">
-      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      
       <div class="window-body">
         <div id="hero" class="hero"></div>
         <div>
@@ -37,12 +55,7 @@
     </div>
     <div class="section-head"><h2 id="todayTitle"></h2><span id="todayCount"></span></div>
     <div id="todayList"></div>
-    <div class="features">
-      <div class="card"><h3>Scan</h3><p>AI reads subjects, days, times and rooms from your picture.</p></div>
-      <div class="card"><h3>Check</h3><p>Fix mistakes and see what changed from your last timetable.</p></div>
-      <div class="card"><h3>Remind</h3><p>Get browser alerts or add every class to your calendar.</p></div>
-    </div>
-  </section>
+    </section>
 
   <!-- TIMETABLE -->
   <section id="tab-timetable" class="tab" hidden>
@@ -131,5 +144,6 @@
 
 <script src="core.js"></script>
 <script src="app.js"></script>
+<script src="dive.js"></script>
 </body>
 </html>

@@ -138,3 +138,57 @@ body[data-tab="today"] header{background:#0f0e15;color:#fff}
   #week h2,#week .empty{grid-column:1/-1}
 }
 @media (min-width:900px){nav{position:absolute}}
+/* Laptop dive */
+#dive{height:240vh;margin:-12px calc(-1 * clamp(16px,3vw,48px)) 24px}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#fff;background:linear-gradient(#0f0e15 0%,#23214a 60%,#8f8ae0 100%)}
+.wordmark{position:absolute;top:4%;width:100%;text-align:center;font:400 18.5vw/1 Anton,Impact,sans-serif;opacity:calc(.92 - var(--p,0));transform:translateY(calc(var(--p,0) * -60px));animation:rise 1.1s both}
+.script{position:absolute;left:7%;top:calc(4% + 15vw);font:400 clamp(1.8rem,5vw,4.5rem)/1 "Caveat Brush",cursive;rotate:-7deg;opacity:calc(1 - var(--p,0) * 2);animation:write 1s .9s both}
+.badge-id{position:absolute;right:6%;top:0;width:150px;transform-origin:50% 0;animation:sway 3.2s ease-in-out infinite alternate;translate:0 calc(var(--p,0) * -130%);color:#141615;z-index:2}
+.badge-id i{display:block;width:12px;height:90px;margin:auto;background:#fff}
+.badge-id div{background:#fff;border-radius:10px;padding:12px;font-size:.7rem;box-shadow:0 14px 30px #0005}
+.badge-id b{display:block;font:400 1.3rem/1.1 Anton,sans-serif}
+.badge-id p{display:flex;justify-content:space-between;margin:6px 0 0;border-bottom:1.5px dotted #333}
+.badge-id em{font-style:normal;font-weight:700}
+.laptop{position:absolute;left:0;top:0;width:900px;transform-origin:0 0;z-index:1}
+.screen{width:900px;height:540px;overflow:auto;background:var(--card);color:var(--ink);border:16px solid #16161a;border-radius:24px 24px 6px 6px;padding:18px 34px;box-shadow:0 30px 70px #0007}
+.base{width:1040px;height:26px;margin-left:-70px;border-radius:4px 4px 40px 40px;background:linear-gradient(#e6e7ec,#9a9ca8);opacity:calc(1 - var(--p,0))}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--ink);padding-bottom:6px}
+.sheet-head h2{margin:0;font:400 2.6rem Anton,sans-serif;text-transform:uppercase}
+.sheet-head button{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:none;font-size:1.3rem}
+.screen .class{font-size:1.35rem}
+.stage-actions{position:absolute;bottom:92px;width:100%;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;z-index:2}
+.stage-actions .ghost{background:#ffffffe0;color:#16151c}
+.stage-actions small{width:100%;text-align:center;color:#fff;text-shadow:0 1px 4px #000a;opacity:calc(1 - var(--p,0) * 3)}
+@media (max-width:699px){
+  .laptop,.screen{width:420px}
+  .screen{height:600px;padding:14px;border-width:12px}
+  .base{width:470px;margin-left:-25px}
+  .badge-id{width:104px;right:3%}
+  .badge-id i{height:40px}
+  .badge-id div{font-size:.55rem;padding:8px}
+  .wordmark{top:12%}
+  .script{top:calc(12% + 17vw)}
+}
+@media (min-width:900px){.stage-actions{bottom:28px}}
+@keyframes sway{from{rotate:-2deg}to{rotate:2deg}}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(-20% 0 -20% 0)}}
+@media (prefers-reduced-motion:reduce){#dive{height:100vh}}
+/* Timetable rows: ruled like a printed timetable, not floating cards */
+.class{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:12px 0;animation:none}
+.class>div{display:grid;grid-template-columns:minmax(9em,13em) 1fr auto;gap:2px 14px;flex:1;align-items:baseline}
+.class span{grid-column:1;grid-row:1}
+.class strong{grid-column:2;grid-row:1}
+.class span+span{grid-column:3}
+.class.is-next{outline:0;background:var(--soft)}
+@media (max-width:699px){.class>div{grid-template-columns:1fr auto}.class span{grid-column:1;grid-row:2}.class strong{grid-column:1/-1;grid-row:1}.class span+span{grid-column:2}}
+.stats{display:flex;flex-wrap:wrap;gap:4px 28px}
+.stats div{background:none;border:0;padding:0;text-align:left}
+.stats strong{display:inline;margin-right:6px}
+.window{margin-top:0;box-shadow:none;animation:none}
+#tab-today{animation:none}
+.stage{height:calc(100vh - 80px);height:calc(100svh - 80px)}
+.stage-actions{bottom:16px}
+@media (max-width:899px){.stage-actions{bottom:92px}.stage-actions small{display:none}}
+.stage-actions{opacity:calc(1 - var(--p,0) * 2.5)}
+.stage.deep .stage-actions{visibility:hidden}
+@media (max-width:699px){.wordmark{top:24%}.script{top:calc(24% + 17vw)}}
