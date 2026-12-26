@@ -47,3 +47,10 @@ In this folder run `python -m http.server 8000`, then open http://localhost:8000
 - Browser reminders need the page to stay open, and phones may pause background tabs. The calendar file is the reliable option.
 - AI can misread a timetable, so always review.
 - Calendar events repeat weekly with no end date. After a timetable change or semester end, delete the old events (importing into a separate calendar makes this easy).
+
+## Built-in AI (no key for users)
+1. In the Cloudflare dashboard create a Worker, paste `worker.js` and deploy.
+2. In the Worker's settings add a **Secret** named `GEMINI_API_KEY`.
+3. Put the Worker address in `config.js` as `PROXY_URL` and push.
+
+Keep the Gemini project on the free tier so misuse cannot create charges. The origin check blocks other websites, not someone who fakes the request.

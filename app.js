@@ -25,6 +25,7 @@ function showKeyState() {
 }
 showKeyState();
 $("keyBox").open = !$("apiKey").value;
+$("keyBox").hidden = Boolean(PROXY_URL);
 
 function openScan() { status(""); $("scan").showModal(); }
 for (const id of ["fab", "uploadBtn"]) $(id).addEventListener("click", openScan);
@@ -80,9 +81,11 @@ Reply with JSON only: {"classes":[{"subject":"","day":"","start":"","end":"","ro
     { inline_data: { mime_type: "image/jpeg", data: image.split(",")[1] } },
     { text: prompt }
   ] }];
-  const call = body => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+  const url = PROXY_URL ? `${PROXY_URL}?model=${encodeURIComponent(model)}`
+    : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  const call = body => fetch(url, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+    headers: { "Content-Type": "application/json", ...(PROXY_URL ? {} : { "x-goog-api-key": key }) },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(90000)
   });
@@ -94,7 +97,7 @@ Reply with JSON only: {"classes":[{"subject":"","day":"","start":"","end":"","ro
     const detail = (await res.json().catch(() => null))?.error?.message || "";
     const hint = res.status === 429 ? "Free limit reached. Wait a while or switch to the backup model."
       : res.status === 503 ? "The AI is busy. Try again or switch to the backup model."
-      : "Check your API key.";
+      : PROXY_URL ? "The server could not read the timetable." : "Check your API key.";
     throw new Error(`${hint} (${res.status}) ${detail}`);
   }
   const data = await res.json();
@@ -105,7 +108,7 @@ Reply with JSON only: {"classes":[{"subject":"","day":"","start":"","end":"","ro
 
 $("readBtn").addEventListener("click", async () => {
   const key = $("apiKey").value.trim();
-  if (!key) { $("keyBox").open = true; $("apiKey").focus(); return status("Add your Gemini API key first.", true); }
+  if (!key && !PROXY_URL) { $("keyBox").open = true; $("apiKey").focus(); return status("Add your Gemini API key first.", true); }
   if (!imageData) return status("Choose a timetable picture first.", true);
   $("readBtn").disabled = true;
   status("Reading your timetable. This can take up to a minute.");
