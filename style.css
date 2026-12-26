@@ -3,6 +3,7 @@
 [data-theme="nord"]{--bg:#2e3440;--card:#3b4252;--ink:#eceff4;--muted:#d8dee9;--line:#4c566a;--accent:#88c0d0;--on:#2e3440;--soft:#434c5e;--soft-ink:#eceff4;color-scheme:dark}
 [data-theme="gruvbox"]{--bg:#282828;--card:#32302f;--ink:#ebdbb2;--muted:#bdae93;--line:#504945;--accent:#fabd2f;--on:#282828;--soft:#45403d;--soft-ink:#fbf1c7;color-scheme:dark}
 [data-theme="latte"]{--bg:#eff1f5;--card:#fff;--ink:#4c4f69;--muted:#5c5f77;--line:#ccd0da;--accent:#8839ef;--on:#fff;--soft:#e6e9ef;--soft-ink:#4c4f69}
+[data-theme="indigo"]{--bg:#f7f7f9;--card:#fff;--ink:#16151c;--muted:#5f5e6b;--line:#e4e4ea;--accent:#5b4ff0;--on:#fff;--soft:#eceaff;--soft-ink:#2c2496}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:100px;transition:background .5s,color .5s}
@@ -99,14 +100,41 @@ h1,h2,.hero .subject{font-family:Georgia,"Times New Roman",serif}
 nav{box-shadow:none;border-top:1px solid var(--line)}
 /* Use the whole screen */
 header,main{max-width:none;padding-left:clamp(16px,3vw,48px);padding-right:clamp(16px,3vw,48px)}
+/* Landing layout */
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,.hero .subject{font-family:inherit;letter-spacing:-.02em}
+.card,.stats div,.class,.hero{border-radius:14px}
+.btn{border-radius:99px}
+body[data-tab="today"] header{background:#0f0e15;color:#fff}
+.landing{margin:-12px calc(-1 * clamp(16px,3vw,48px)) 0;padding:40px 20px 130px;text-align:center;color:#fff;background:radial-gradient(ellipse at 50% 110%,#23214a,#0f0e15 65%)}
+.landing h2{font-size:clamp(2rem,6vw,3.6rem);line-height:1.12;margin:18px auto}
+.landing p{max-width:520px;margin:0 auto 22px;color:#b9b8c6}
+.badge{display:inline-block;border:1px solid #ffffff26;background:#ffffff10;border-radius:99px;padding:5px 14px;font-size:.8rem}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn.dim{background:#ffffff14;border-color:transparent;color:#fff}
+.window{position:relative;max-width:980px;margin:-90px auto 24px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:10px 14px 2px;box-shadow:0 24px 60px #0000002b;animation:rise .6s both}
+.dots{display:flex;gap:6px;margin-bottom:10px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.window .hero{border-top-width:1px}
+.section-head,#todayList{max-width:980px;margin-left:auto;margin-right:auto}
+.features{display:grid;gap:14px;max-width:980px;margin:28px auto 0}
+.features h3{margin:0 0 6px;font-size:1.1rem}
+.features p{margin:0;color:var(--muted)}
+.fab{position:static;bottom:auto;right:auto;padding:12px 22px;border-radius:99px}
+#tab-today{padding-bottom:12px}
 @media (min-width:900px){
-  body{padding-left:200px;padding-bottom:32px}
-  nav{top:0;right:auto;width:200px;flex-direction:column;justify-content:flex-start;gap:8px;border-top:0;border-right:1px solid var(--line);padding:24px 8px}
-  nav button{flex:none;max-width:none}
-  #tab-today:not([hidden]){display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:start}
-  .col .section-head{margin-top:0}
+  body{padding-bottom:32px}
+  header{padding-right:460px}
+  nav{top:0;bottom:auto;left:auto;right:48px;background:none;border:0;gap:6px;padding:14px 0;height:68px}
+  nav button{flex:none;display:flex;align-items:center;padding:6px 14px;border-radius:99px}
+  nav span{display:none}
+  nav [aria-current="page"]{background:var(--soft);color:var(--soft-ink)}
+  body[data-tab="today"] nav button{color:#c9c8d4}
+  body[data-tab="today"] nav [aria-current="page"]{background:#ffffff1c;color:#fff}
+  .window-body{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+  .features{grid-template-columns:repeat(3,1fr)}
   #tab-manage:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
   #week{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 14px;align-items:start}
   #week h2,#week .empty{grid-column:1/-1}
-  .fab{bottom:24px}
 }
+@media (min-width:900px){nav{position:absolute}}

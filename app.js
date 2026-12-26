@@ -320,6 +320,7 @@ function render() {
 
 function showTab(name) {
   tab = name;
+  document.body.dataset.tab = name;
   for (const s of $$(".tab")) s.hidden = s.id !== "tab-" + name;
   for (const b of $$("[data-tab]")) b.setAttribute("aria-current", b.dataset.tab === name ? "page" : "false");
   $("title").textContent = { today: "ClassClock", timetable: "Timetable", manage: "Manage" }[name];
@@ -329,18 +330,20 @@ function showTab(name) {
 for (const b of $$("[data-tab]")) b.addEventListener("click", () => showTab(b.dataset.tab));
 for (const b of $$("[data-view]")) b.addEventListener("click", () => { view = b.dataset.view; render(); });
 
+$("seeBtn").addEventListener("click", () => showTab("timetable"));
+
 // ---------- Themes ----------
 function setTheme(name) {
   document.documentElement.dataset.theme = name;
-  store.set("theme", name);
+  store.set("theme2", name);
   for (const b of $("themes").children) b.setAttribute("aria-pressed", b.dataset.theme === name);
 }
-for (const name of ["solarized", "nord", "gruvbox", "latte"]) {
+for (const name of ["indigo", "solarized", "nord", "gruvbox", "latte"]) {
   const b = button("", name[0].toUpperCase() + name.slice(1), () => setTheme(name));
   b.dataset.theme = name;
   $("themes").append(b);
 }
-setTheme(["solarized", "nord", "gruvbox", "latte"].includes(document.documentElement.dataset.theme) ? document.documentElement.dataset.theme : "solarized");
+setTheme(["indigo", "solarized", "nord", "gruvbox", "latte"].includes(document.documentElement.dataset.theme) ? document.documentElement.dataset.theme : "indigo");
 
 // ---------- Reminders ----------
 let worker = null;
