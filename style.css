@@ -192,3 +192,4 @@ body[data-tab="today"] header{background:#0f0e15;color:#fff}
 .stage-actions{opacity:calc(1 - var(--p,0) * 2.5)}
 .stage.deep .stage-actions{visibility:hidden}
 @media (max-width:699px){.wordmark{top:24%}.script{top:calc(24% + 17vw)}}
+#week{display:block!important;max-width:980px;margin:0 auto}
