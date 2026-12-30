@@ -338,6 +338,7 @@ function render() {
   $("clearBtn").disabled = $("icsBtn").disabled = !classes.length;
   showNotifyState();
   renderScreen();
+  if (window.renderTasks) renderTasks();
   drawn = today + (next ? describe(next) : "") + nowMin;
 }
 

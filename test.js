@@ -17,4 +17,8 @@ assert(ics.includes("DTSTART:20261228T090000") && ics.includes("TRIGGER:-PT10M")
 assert(ics.includes("SUMMARY:Maths\\, I") && ics.includes("LOCATION:A\\;1"));
 assert.strictEqual(c.parseReply('```json\n{"classes":[{"subject":"X","day":"fri","start":"8:00"}]}\n```')[0].day, "Friday");
 assert.deepStrictEqual(c.findGaps([a, { ...b, start: "11:00", end: "12:00" }]), [{ from: 600, to: 660 }]);
+const planned = c.planGaps([{ from: 600, to: 660 }], [{ title: "late", due: 2, minutes: 30 }, { title: "soon", due: 1, minutes: 30 }, { title: "extra", due: 3, minutes: 15 }]);
+assert.deepStrictEqual(planned[0].picks.map(x => x.title), ["soon", "late"]);
+assert.strictEqual(c.classroomDue({ dueDate: { year: 2027, month: 1, day: 2 }, dueTime: { hours: 18 } }), Date.UTC(2027, 0, 2, 18));
+assert.strictEqual(c.classroomDue({}), null);
 console.log("All tests passed");

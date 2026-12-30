@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ClassClock</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("cc_theme2"))||"indigo"}catch(e){document.documentElement.dataset.theme="indigo"}</script>
 </head>
 <body>
@@ -50,6 +50,24 @@
         <div>
           <div id="stats" class="stats"></div>
           <div id="gap" class="card"></div>
+          <div class="card">
+            <h2>Use your free time</h2>
+            <div id="plan"></div>
+            <div id="taskList"></div>
+            <button id="classroomBtn" class="btn wide" type="button">Import from Google Classroom</button>
+            <p id="classroomState" class="muted" role="status"></p>
+            <details>
+              <summary>Add an assignment myself</summary>
+              <form id="taskForm">
+                <label>Title <input name="title" required></label>
+                <label>Due date <input name="due" type="date"></label>
+                <label>Time needed
+                  <select name="minutes"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="60">1 hour</option></select>
+                </label>
+                <button class="btn wide">Add</button>
+              </form>
+            </details>
+          </div>
         </div>
       </div>
     </div>
@@ -142,9 +160,11 @@
   <button class="btn wide" type="button" data-close>Close</button>
 </dialog>
 
-<script src="config.js?v=2"></script>
-<script src="core.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="config.js?v=4"></script>
+<script src="core.js?v=4"></script>
+<script src="app.js?v=4"></script>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="tasks.js?v=4"></script>
 <script src="dive.js?v=2"></script>
 </body>
 </html>

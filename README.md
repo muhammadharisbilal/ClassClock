@@ -48,6 +48,14 @@ In this folder run `python -m http.server 8000`, then open http://localhost:8000
 - AI can misread a timetable, so always review.
 - Calendar events repeat weekly with no end date. After a timetable change or semester end, delete the old events (importing into a separate calendar makes this easy).
 
+## Google Classroom import
+1. In Google Cloud Console create a project and enable the **Google Classroom API**.
+2. Set up the OAuth consent screen (External, Testing) and add your accounts as **Test users**.
+3. Create an **OAuth client ID** of type Web application with the authorised JavaScript origin `https://muhammadharisbilal.github.io`.
+4. Put the Client ID in `config.js` as `GOOGLE_CLIENT_ID`. Do not use the client secret.
+
+School accounts may be blocked by the university administrator.
+
 ## Built-in AI (no key for users)
 1. In the Cloudflare dashboard create a Worker, paste `worker.js` and deploy.
 2. In the Worker's settings add a **Secret** named `GEMINI_API_KEY`.

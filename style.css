@@ -193,3 +193,5 @@ body[data-tab="today"] header{background:#0f0e15;color:#fff}
 .stage.deep .stage-actions{visibility:hidden}
 @media (max-width:699px){.wordmark{top:24%}.script{top:calc(24% + 17vw)}}
 #week{display:block!important;max-width:980px;margin:0 auto}
+.task{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.task strong,.task small{display:block;overflow-wrap:anywhere}

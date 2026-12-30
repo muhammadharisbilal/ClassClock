@@ -119,4 +119,24 @@ function findGaps(list) {
   return gaps;
 }
 
-if (typeof module !== "undefined") module.exports = { findGaps, cleanTime, cleanDay, cleanClass, isValid, findClashes, compare, nextStart, buildIcs, parseReply };
+// Puts the most urgent assignments into free gaps. Each assignment is suggested once.
+function planGaps(gaps, tasks) {
+  const left = [...tasks].sort((a, b) => (a.due ?? Infinity) - (b.due ?? Infinity));
+  return gaps.map(gap => {
+    let free = gap.to - gap.from;
+    const picks = [];
+    for (let i = 0; i < left.length; i++)
+      if (left[i].minutes <= free) { free -= left[i].minutes; picks.push(left.splice(i--, 1)[0]); }
+    return { ...gap, picks };
+  });
+}
+
+// Classroom gives due dates and times in UTC. Without a time, use the end of that day.
+function classroomDue(work) {
+  const d = work.dueDate;
+  if (!d) return null;
+  if (!work.dueTime) return new Date(d.year, d.month - 1, d.day, 23, 59).getTime();
+  return Date.UTC(d.year, d.month - 1, d.day, work.dueTime.hours || 0, work.dueTime.minutes || 0);
+}
+
+if (typeof module !== "undefined") module.exports = { planGaps, classroomDue, findGaps, cleanTime, cleanDay, cleanClass, isValid, findClashes, compare, nextStart, buildIcs, parseReply };
