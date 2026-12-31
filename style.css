@@ -195,3 +195,10 @@ body[data-tab="today"] header{background:#0f0e15;color:#fff}
 #week{display:block!important;max-width:980px;margin:0 auto}
 .task{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .task strong,.task small{display:block;overflow-wrap:anywhere}
+.ask-btn{position:fixed;right:16px;bottom:96px;z-index:4;border:0;border-radius:99px;padding:14px 20px;background:var(--accent);color:var(--on);font-weight:700;box-shadow:0 8px 24px #0005}
+@media (min-width:900px){.ask-btn{bottom:24px;right:24px}}
+.orb{width:84px;height:84px;margin:8px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--accent) 55%,#1b1650)}
+.orb.listening{animation:beat .8s ease-in-out infinite}
+.orb.thinking{animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.18);box-shadow:0 0 0 16px #5b4ff033}}
+@media (prefers-reduced-motion:reduce){.orb{animation:none!important}}

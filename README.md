@@ -48,6 +48,9 @@ In this folder run `python -m http.server 8000`, then open http://localhost:8000
 - AI can misread a timetable, so always review.
 - Calendar events repeat weekly with no end date. After a timetable change or semester end, delete the old events (importing into a separate calendar makes this easy).
 
+## Ask ClassClock
+Voice (where the browser supports it) or typed questions about your week. It can propose a timetable change, which you review before saving. Speech is processed by the browser's speech service and questions are sent to Gemini.
+
 ## Google Classroom import
 1. In Google Cloud Console create a project and enable the **Google Classroom API**.
 2. Set up the OAuth consent screen (External, Testing) and add your accounts as **Test users**.
