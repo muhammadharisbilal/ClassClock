@@ -21,4 +21,8 @@ const planned = c.planGaps([{ from: 600, to: 660 }], [{ title: "late", due: 2, m
 assert.deepStrictEqual(planned[0].picks.map(x => x.title), ["soon", "late"]);
 assert.strictEqual(c.classroomDue({ dueDate: { year: 2027, month: 1, day: 2 }, dueTime: { hours: 18 } }), Date.UTC(2027, 0, 2, 18));
 assert.strictEqual(c.classroomDue({}), null);
+assert.strictEqual(c.attendanceStatus(9, 10, 75).canMiss, 2);
+assert.strictEqual(c.attendanceStatus(5, 10, 75).mustAttend, 10);
+assert.strictEqual(c.attendanceStatus(3, 4, 75).canMiss, 0);
+assert.strictEqual(c.attendanceStatus(0, 0, 75).percent, null);
 console.log("All tests passed");

@@ -339,6 +339,7 @@ function render() {
   showNotifyState();
   renderScreen();
   if (window.renderTasks) renderTasks();
+  if (window.renderAttendance) renderAttendance();
   drawn = today + (next ? describe(next) : "") + nowMin;
 }
 

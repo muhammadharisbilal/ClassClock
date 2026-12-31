@@ -139,4 +139,15 @@ function classroomDue(work) {
   return Date.UTC(d.year, d.month - 1, d.day, work.dueTime.hours || 0, work.dueTime.minutes || 0);
 }
 
-if (typeof module !== "undefined") module.exports = { planGaps, classroomDue, findGaps, cleanTime, cleanDay, cleanClass, isValid, findClashes, compare, nextStart, buildIcs, parseReply };
+// How many more classes can be missed, or must be attended, to meet the minimum percentage.
+function attendanceStatus(attended, total, min) {
+  const percent = total ? Math.round(attended * 1000 / total) / 10 : null;
+  const ok = attended * 100 >= min * total;
+  return {
+    percent, ok,
+    canMiss: ok ? Math.max(0, Math.floor(attended * 100 / min - total)) : 0,
+    mustAttend: ok ? 0 : Math.ceil((min * total - 100 * attended) / (100 - min))
+  };
+}
+
+if (typeof module !== "undefined") module.exports = { attendanceStatus, planGaps, classroomDue, findGaps, cleanTime, cleanDay, cleanClass, isValid, findClashes, compare, nextStart, buildIcs, parseReply };
