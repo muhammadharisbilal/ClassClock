@@ -51,9 +51,6 @@ In this folder run `python -m http.server 8000`, then open http://localhost:8000
 ## Ask ClassClock
 Voice (where the browser supports it) or typed questions about your week. It can propose a timetable change, which you review before saving. Speech is processed by the browser's speech service and questions are sent to Gemini.
 
-## Attendance tracker
-Mark today's classes Attended or Missed, or enter earlier totals. It counts class sessions, not credit hours, and the minimum percentage is adjustable.
-
 ## Google Classroom import
 1. In Google Cloud Console create a project and enable the **Google Classroom API**.
 2. Set up the OAuth consent screen (External, Testing) and add your accounts as **Test users**.
